@@ -1,0 +1,90 @@
+/*selctos{
+property:value;
+property:value;
+
+}*/
+
+h2{
+    text-decoration: underline;
+    font-size: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-style: italic;
+    color: darkgoldenrod;
+    background-color: blue;
+    color:rgb(0,0,255)
+}
+.lab2{
+    text-decoration: dotted;
+    color: chocolate;
+}
+ul{
+    color: chartreuse;
+}
+a:link{
+    color:red;
+    text-decoration: underline 
+}
+a:visited{
+    color:cadetblue;
+}
+a:hover{
+    color: blueviolet;
+    font-size:22px;
+}
+body{
+     h1{
+
+    /*background-image:bestpfp.jpg;*/
+    font-family: 'Courier New', Courier, monospace;
+    font-style: italic;
+    font-weight: bold;
+    font-variant: small-caps;
+        border-style:solid;
+        border-color:red;
+        border:8xp solid blue;
+        border-bottom: 8xp double orangered;
+        /*padding: 50xp 30px 10xp 10xp;
+        padding-top: 50xp;
+        padding-bottom: 30xp;
+        padding-left: 10px;
+        padding-right: 10xp;*/
+        /*margin: 50px 30px 10px 10px;*/
+}
+blockquote{
+    /*visibility: hidden;*/
+    display: none;
+
+}
+.overflow {
+border: 80px;
+height:  80px;
+width:  80px;
+overflow: scroll;
+}
+.contaner{
+    padding: 10px 10px 10px 10px;
+    background-color: crimson;
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    justify-content: space-evenly;
+}
+/*.contaner div{
+    width: 100px;
+    height: 100px;
+    background-color:cyan;*/
+
+}
+.child1{
+background-color: blueviolet;
+margin: 10px;
+}
+.child2{
+background-color: chartreuse;
+margin: 10px;
+}.child3{
+background-color: chocolate;
+margin: 10px;
+}
+

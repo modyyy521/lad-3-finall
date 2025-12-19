@@ -1,0 +1,417 @@
+<!-- This is a complete, ready-to-use website code in a single file. It uses HTML for the structure, CSS to make it look professional and modern (as requested), and a tiny bit of JavaScript to handle the navigation between the Home page and the Blog posts without needing multiple files.
+
+Instructions:
+
+Copy the code below.
+
+Create a new file on your computer named index.html.
+
+Paste the code into that file and save it.
+
+Double-click index.html to open your new website.
+
+The Website Code
+HTML -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Feed | Student Blog</title>
+    <style>
+        /* CSS: Making it look good */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        nav button {
+            background: none;
+            border: 2px solid white;
+            color: white;
+            padding: 5px 15px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+
+        nav button:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        /* Grid Layout for Home Page */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* Card Styling */
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            height: 150px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Specific colors for card headers based on category */
+        .cat-sports { background: linear-gradient(45deg, #e74c3c, #c0392b); color: white; }
+        .cat-entertainment { background: linear-gradient(45deg, #9b59b6, #8e44ad); color: white; }
+        .cat-music { background: linear-gradient(45deg, #1abc9c, #16a085); color: white; }
+        .cat-mojo { background: linear-gradient(45deg, #f1c40f, #f39c12); color: white; }
+        .cat-crisis { background: linear-gradient(45deg, #34495e, #2c3e50); color: white; }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .card-excerpt {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .read-more {
+            margin-top: 15px;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Full Blog Post View */
+        .blog-post {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s;
+        }
+
+        .blog-post h2 { color: var(--primary-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; }
+        .blog-post h3 { color: var(--accent-color); margin-top: 30px; }
+        .blog-meta { color: #888; font-style: italic; margin-bottom: 20px; font-size: 0.9rem; }
+        .author-box { background: #f9f9f9; padding: 15px; border-left: 4px solid var(--accent-color); margin-top: 30px; font-size: 0.9rem;}
+
+        /* Utility */
+        .hidden { display: none !important; }
+        .visible { display: block !important; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>The Student Voice</h1>
+    <nav>
+        <button onclick="showHome()">Home / All Posts</button>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div id="home-view" class="blog-grid">
+        
+        <div class="card" onclick="showPost('post1')">
+            <div class="card-header cat-sports">SPORTS</div>
+            <div class="card-body">
+                <h3 class="card-title">Figure Skating World Championships 2019</h3>
+                <p class="card-excerpt">Live coverage of Day Three. Alina Zagitova wins gold amidst intense competition in Saitama, Japan.</p>
+                <div class="read-more">Read Article &rarr;</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="showPost('post2')">
+            <div class="card-header cat-entertainment">ENTERTAINMENT</div>
+            <div class="card-body">
+                <h3 class="card-title">The Rise of Markiplier</h3>
+                <p class="card-excerpt">How Mark Fischbach built a global community through authenticity, charity, and "Choose Your Own Adventure" videos.</p>
+                <div class="read-more">Read Article &rarr;</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="showPost('post3')">
+            <div class="card-header cat-music">MUSIC</div>
+            <div class="card-body">
+                <h3 class="card-title">Michael Jackson: The King of Pop</h3>
+                <p class="card-excerpt">Remembering the icon who transcended music and culture with Thriller, the Moonwalk, and a legacy of philanthropy.</p>
+                <div class="read-more">Read Article &rarr;</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="showPost('post4')">
+            <div class="card-header cat-mojo">JOURNALISM</div>
+            <div class="card-body">
+                <h3 class="card-title">Grand Egyptian Museum Opens</h3>
+                <p class="card-excerpt">After 20 years, the 1 billion dollar project opens its vaults. See the details on Tutankhamun's Relics.</p>
+                <div class="read-more">Read Article &rarr;</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="showPost('post5')">
+            <div class="card-header cat-crisis">CRISIS NEWS</div>
+            <div class="card-body">
+                <h3 class="card-title">Tragedy Strikes Near Dhaka</h3>
+                <p class="card-excerpt">A 5.5 magnitude earthquake hits Bangladesh. Reports on the rescue efforts and community resilience.</p>
+                <div class="read-more">Read Article &rarr;</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="showPost('post6')">
+            <div class="card-header" style="background: #95a5a6; color: white;">TECH</div>
+            <div class="card-body">
+                <h3 class="card-title">Future of AI in Classrooms</h3>
+                <p class="card-excerpt">How artificial intelligence is assisting students with research and video editing in 2025.</p>
+                <div class="read-more">Read Article &rarr;</div>
+            </div>
+        </div>
+
+        <div class="card" onclick="showPost('post7')">
+            <div class="card-header" style="background: #95a5a6; color: white;">OPINION</div>
+            <div class="card-body">
+                <h3 class="card-title">The Importance of Creativity</h3>
+                <p class="card-excerpt">Why creative projects like this website are essential for modern learning and development.</p>
+                <div class="read-more">Read Article &rarr;</div>
+            </div>
+        </div>
+
+    </div>
+
+    <article id="post1" class="blog-post">
+        <h2>Figure Skating World Championships 2019: Live Coverage</h2>
+        <div class="blog-meta">Category: Sports | Date: March 20, 2019</div>
+        
+        <p>This coverage is based on Day Three of the 2019 Figure Skating World Championships in Saitama, Japan. The ladies’ short program was won by Alina Zagitova, Kaori Sakamoto was second, and Elizabet Tursynbaeva was third.</p>
+        <p>Other topics of the day included Yuzuru Hanyu having a mishap in practice, Vanessa James's collision during warm-up, and interviews with several skaters. Alina Zagitova is competing amongst many other skaters at the March 20, 2019, World Championship Event taking place at the venue in Saitama in Japan.</p>
+        <p>Alina Zagitova discussed facing many mental challenges during her championships, where she had to work on her own self-struggles to persevere in this season. Zagitova said, “During this season, I actually experienced many mistakes during practice that made me more nervous,” but the support from her coaches helped her face her challenges and have the strength needed for her challenges.</p>
+        <h3>Triumphs and Records</h3>
+        <p>Zaginova has won an outstanding award for her gold medal performance in the women’s individual sport challenges after an intense and wild performance that has captivated the heart of the crowd. The first ever quadruple leap was performed in this season by Elizaveta Tuysenbayeva, which recorded a new record in the Olympics.</p>
+        <p>The championship challenges took place in Saitama in Japan in 2019. Zagitova has achieved victory in this season, which was followed by other skaters like Kaori Sakamoto and Elizaveta Tursenbayeva. The championships were held on Wednesday, March 16, in 2019, where the athletes' intense performances in the challenges were showcased worldwide.</p>
+        <div class="author-box">
+            <strong>Contributors:</strong><br>
+            Ali Ahmed 241745<br>
+            Mohamed Ziyad 255005<br>
+            Ritaj Tamer 250716<br>
+            Roby Mohamed 256947<br>
+            Jana ahmed 253573
+        </div>
+    </article>
+
+    <article id="post2" class="blog-post">
+        <h2>Markiplier: Authenticity in Gaming</h2>
+        <div class="blog-meta">Category: Entertainment</div>
+        
+        <p>Mark Fischbach also known by his online name "Markiplier" is one of the most popular American youtubers on the platform. He is known for his energetic personality and very comedic gameplay videos. Over the years he has built a massive following on social media. Outside of gaming, Markiplier has created very impactful projects like supporting charity work and he continues to inspire people and fans with his creativity and authenticity.</p>
+        
+        <h3>Gaming History</h3>
+        <p>Some of Markiplier’s most famous playthroughs on his YouTube channel were Five Nights At Freddy’s, Baldi’s Basics, Subnautica, The Forest, Until Dawn. Markiplier had many choose your own adventure type videos that had millions of views, like Date With Markiplier a series of videos where you can “romance” him and each video you choose is the path you take for the story. There are many more of these choose your adventure series like “A heist with Markiplier” and “In Space with Markiplier”.</p>
+        
+        <h3>Community & Charity</h3>
+        <p>Markiplier isn’t just another vlogger that has thousands upon thousands of views, Moreover, he created a really awesome community with its roots in authenticity, kindness and a deep love between him and his fans. Many of his fans are aware of his sense of humor and his honesty which he uses to make actual miracles such as raising money. Furthermore, he is a huge fan of video making and he has quite a few funny shorts and he makes interactive choose your own type of adventure videos which gained a lot of popularity and viewership.</p>
+        
+        <h3>Conclusion</h3>
+        <p>Markiplier’s journey shows how humor, kindness, and creativity can make a difference. Through gaming, storytelling, and charity, he built a global community of love and support. His inspiring message reminds everyone to be genuine, follow their dreams, and use their voice to make the world a better place.</p>
+    </article>
+
+    <article id="post3" class="blog-post">
+        <h2>Michael Jackson: The Legend</h2>
+        <div class="blog-meta">Category: Music</div>
+        
+        <p>Michael Jackson, The King of Pop, was an iconic American singer, songwriter and dancer who quickly rose to fame and became one of the most influential artists in the history of pop and music. Also known for his incredible vocal range, his most popular songs include Billie Jean and Beat It.</p>
+        
+        <h3>The Rise to Fame</h3>
+        <p>Michael Jackson had many hit songs in the 90s like Smooth Criminal, Billie Jean. But amidst all his songs his most popular release yet was Thriller. MJ was probably one of the most listened to artist at the time, Michael Jackson began his singing journey in the year 1964 at the age of five.</p>
+        
+        <h3>The King of Dance</h3>
+        <p>Michael Jackson is the king of dance and his moonwalk dance move is almost like an icon of dancing. And his singing and crazy fashion sense caused a global pandemonium, the love grew so much that he ended up winning a bunch of awards for his work in the music industry, most notably Grammys awards and aside from this global phenomenon he spent the majority of his life volunteering and helping those in need and just being a philanthropist and a giver.</p>
+        
+        <h3>Conclusion</h3>
+        <p>Michael Jackson was a worldwide phenomenon whose music and charity improved the world we live in. He’s unforgettable by way of his songs style and passion. As the King of Pop he influenced many other artists and fans. A legacy of creativity love and excellence will live on forever in the hearts of everyone who knew him.</p>
+    </article>
+
+    <article id="post4" class="blog-post">
+        <h2>The Grand Egyptian Museum Opens Its Vault</h2>
+        <div class="blog-meta">Category: Mobile Journalism / MOJO</div>
+        
+
+[Image of Grand Egyptian Museum exterior]
+
+        <p>After approximately 2 decades of being under construction, Egypt has finally officially opened the Grand Egyptian Museum located in Giza next to the pyramids. A project that costs over 1 billion dollars and over 20 years of hard work, it now houses over 50,000 ancient artifacts in its 470,000 m^2 complex and includes the entirety of King Tutankhamun’s collection of treasures.</p>
+        
+        <h3>Tutankhamun’s Relics</h3>
+        <p>Tutankhamun’s ancient relics have been moved and put for display in the grand museum, making for a truly amazing experience where you feel as if you’re walking through multiple generations during the ancient Egypt era experiencing the wonders of Tutankhamun’s life during these times. A lot of tourists visit the museum mainly to see in person these relics of Tutankhamun.</p>
+        
+        <h3>Tutankhamun Sarcophagus</h3>
+        <p>Tutankhamun Sarcophagus consists of 3 layers, the outer two layers are made of gilded wood and inlaid with semiprecious stones. Meanwhile, the innermost layer is made of solid gold and weighs approximately over 100 kg. The sarcophagus for Tutankhamun was discovered in 1922 by a man who was searching for artifacts in the tomb, this man goes by the name of Howard Carter.</p>
+
+        <h3>Tutankhamun Mask</h3>
+        
+        <p>One of the most famous items is the mask of Tutankhamun, made of solid gold and decorated with colorful glass and jewels; it perfectly shows every detail of the young king's face. This mask acted as a protective cover for Tutankhamun’s mummy and is prominently featured in the Grand Egyptian Museum.</p>
+
+        <h3>Statue Of King Ramesses</h3>
+        <p>The Ramesses statue illustrates the extent to which the king was central in ancient Egypt. The statue is tall and clear a demonstration of his power that is easy to grasp. It’s still consulted by people today to study Egyptian history it even shows us how clever and talented the early artists were.</p>
+
+        <h3>Conclusion</h3>
+        <p>The opening of the grand museum has attracted travelers from countries worldwide to visit Egypt. The grand egyptian museum offers tourists and citizens of Egypt the opportunity to experience the beauties and miracles of the old civilization of Ancient Egypt.</p>
+
+        <div class="author-box">
+            <strong>Credits:</strong><br>
+            Introduction: Mohamed Ziyad 255005<br>
+            Sarcophagus & Video Editing: Ali Ahmed 241745<br>
+            Mask: Ritaj Tamer 250716<br>
+            Statue: Jana Ahmed 253573<br>
+            Conclusion: Roby Mohamed 256947
+        </div>
+    </article>
+
+    <article id="post5" class="blog-post">
+        <h2>Tragedy Strikes Near Dhaka: Bangladesh Earthquake</h2>
+        <div class="blog-meta">Category: Crisis News</div>
+        
+        <p>A powerful magnitude 5.5 earthquake recently shook the entire region of Bangladesh. Most of those in the region experienced harsh shaking in the capital city, Dhaka. Buildings vibrated violently, walls caved in, railings broke and fires also erupted in some areas which resulted in over 300 people that suffered injuries.</p>
+        
+        <h3>The Immediate Aftermath</h3>
+        <p>People rushed fleeing from the scene as buildings and structures collapsed. It’s said that at least 10 students were injured while attempting to leave Dhaka University. Reporters say that three people were killed from debris and a falling railing from a five-story building in Dhaka. Deputies rushed to the scene of the incident.</p>
+        
+        <h3>Rescue Efforts</h3>
+        <p>After the aftershocks, rescue teams quickly managed to help people that were affected. Medical workers and firefighters saved people from damaged buildings and gave medical aids to the injured. Hospitals were full and temporary shelters were constructed for families that lost their houses. Engineers were checking the safety of buildings and cautioned about the dangerous ones.</p>
+        
+        <h3>Conclusion</h3>
+        <p>Regardless, the result of this quake has left the communities distraught and struggling but despite all of this, the rescue teams, doctors and the volunteers have risen to the occasion. In its wake, the region showed resilience and unity in the face of disaster.</p>
+    </article>
+
+    <article id="post6" class="blog-post">
+        <h2>Future of AI in Classrooms</h2>
+        <p><em>Content coming soon...</em></p>
+        <p>This blog will explore how tools like ChatGPT and Google Gemini are helping students structure their projects and learn code.</p>
+    </article>
+
+    <article id="post7" class="blog-post">
+        <h2>The Importance of Creativity</h2>
+        <p><em>Content coming soon...</em></p>
+        <p>A look into why creative writing and web development are crucial skills for the future workforce.</p>
+    </article>
+
+</div>
+
+<footer>
+    <p>&copy; 2025 Student Blog Project. All rights reserved.</p>
+</footer>
+
+<script>
+    function showPost(postId) {
+        // Hide the home grid
+        document.getElementById('home-view').classList.add('hidden');
+        
+        // Hide all blog posts first to be safe
+        const posts = document.querySelectorAll('.blog-post');
+        posts.forEach(post => {
+            post.classList.remove('visible');
+            post.style.display = 'none';
+        });
+
+        // Show the specific post clicked
+        const activePost = document.getElementById(postId);
+        activePost.style.display = 'block';
+        activePost.classList.add('visible');
+        
+        // Scroll to top
+        window.scrollTo(0, 0);
+    }
+
+    function showHome() {
+        // Hide all blog posts
+        const posts = document.querySelectorAll('.blog-post');
+        posts.forEach(post => {
+            post.classList.remove('visible');
+            post.style.display = 'none';
+        });
+
+        // Show the home grid
+        const home = document.getElementById('home-view');
+        home.classList.remove('hidden');
+        
+        // Scroll to top
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
